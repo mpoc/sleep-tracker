@@ -4,5 +4,6 @@ WORKDIR /usr/src/sleep-tracker
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile --production
 COPY . .
+ENV NODE_ENV=production
 EXPOSE 8000
 ENTRYPOINT ["bun", "src/index.ts"]
