@@ -1,8 +1,6 @@
 export const formatDuration = (duration: number) => {
-  // biome-ignore lint/style/noMagicNumbers: <milliseconds in second>
   const secondsDiff = duration / 1000;
 
-  // biome-ignore lint/style/noMagicNumbers: <seconds in hour>
   const hours = Math.floor(secondsDiff / 3600);
   const minutes = Math.floor((secondsDiff / 60) % 60);
   const seconds = Math.floor(secondsDiff % 60);

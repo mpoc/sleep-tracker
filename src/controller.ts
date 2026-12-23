@@ -275,7 +275,9 @@ export const notificationFeedbackRoute = async (
     throw new Error("Notification not found");
   }
 
-  const updates: Partial<Pick<SentNotification, "feedback" | "feedbackMessage" | "feedbackGivenAt">> = {};
+  const updates: Partial<
+    Pick<SentNotification, "feedback" | "feedbackMessage" | "feedbackGivenAt">
+  > = {};
 
   if (body.feedback && !entry.feedback) {
     updates.feedback = body.feedback;
@@ -298,5 +300,10 @@ export const getNotificationRoute = async (id: string) => {
   if (!entry) {
     throw new Error("Notification not found");
   }
-  return { title: entry.title, body: entry.body, feedback: entry.feedback, feedbackMessage: entry.feedbackMessage };
+  return {
+    title: entry.title,
+    body: entry.body,
+    feedback: entry.feedback,
+    feedbackMessage: entry.feedbackMessage,
+  };
 };

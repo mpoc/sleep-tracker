@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 
-type NotificationData = { title: string; body: string; feedback?: string; feedbackMessage?: string };
+type NotificationData = {
+  title: string;
+  body: string;
+  feedback?: string;
+  feedbackMessage?: string;
+};
 
 export const NotificationFeedback = () => {
   const [notification, setNotification] = useState<NotificationData | null>(
@@ -33,12 +38,20 @@ export const NotificationFeedback = () => {
   }
 
   const sendFeedback = async (feedback: string) => {
-    setNotification((prev) => (prev ? { ...prev, feedback, feedbackMessage: feedbackMessage || undefined } : prev));
+    setNotification((prev) =>
+      prev
+        ? { ...prev, feedback, feedbackMessage: feedbackMessage || undefined }
+        : prev
+    );
     try {
       await fetch("/api/notifications/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, feedback, feedbackMessage: feedbackMessage || undefined }),
+        body: JSON.stringify({
+          id,
+          feedback,
+          feedbackMessage: feedbackMessage || undefined,
+        }),
       });
     } catch (e) {
       console.error("Failed to send feedback:", e);
@@ -46,13 +59,18 @@ export const NotificationFeedback = () => {
   };
 
   const saveMessage = async () => {
-    setNotification((prev) => (prev ? { ...prev, feedbackMessage: feedbackMessage || undefined } : prev));
+    setNotification((prev) =>
+      prev ? { ...prev, feedbackMessage: feedbackMessage || undefined } : prev
+    );
     setMessageSaved(true);
     try {
       await fetch("/api/notifications/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, feedbackMessage: feedbackMessage || undefined }),
+        body: JSON.stringify({
+          id,
+          feedbackMessage: feedbackMessage || undefined,
+        }),
       });
     } catch (e) {
       console.error("Failed to save feedback message:", e);
@@ -60,7 +78,10 @@ export const NotificationFeedback = () => {
   };
 
   return (
-    <div className="d-flex justify-content-center flex-column gap-3 px-3" style={{ minHeight: "100dvh" }}>
+    <div
+      className="d-flex justify-content-center flex-column gap-3 px-3"
+      style={{ minHeight: "100dvh" }}
+    >
       {notification && (
         <div className="card mb-2">
           <div className="card-body">
@@ -105,7 +126,10 @@ export const NotificationFeedback = () => {
         placeholder="Why? (optional)"
         rows={2}
         value={feedbackMessage}
-        onChange={(e) => { setFeedbackMessage(e.target.value); setMessageSaved(false); }}
+        onChange={(e) => {
+          setFeedbackMessage(e.target.value);
+          setMessageSaved(false);
+        }}
       />
       {notification?.feedback && (
         <button

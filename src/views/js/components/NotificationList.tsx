@@ -13,13 +13,24 @@ type Notification = {
 const getSectionLabel = (date: Date): string => {
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const notifDay = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  const diffDays = Math.round((today.getTime() - notifDay.getTime()) / 86400000);
+  const notifDay = new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate()
+  );
+  const diffDays = Math.round(
+    (today.getTime() - notifDay.getTime()) / 86400000
+  );
 
   if (diffDays === 0) return "Today";
   if (diffDays === 1) return "Yesterday";
-  if (diffDays < 7) return date.toLocaleDateString(undefined, { weekday: "long" });
-  return date.toLocaleDateString(undefined, { day: "numeric", month: "long", year: now.getFullYear() !== date.getFullYear() ? "numeric" : undefined });
+  if (diffDays < 7)
+    return date.toLocaleDateString(undefined, { weekday: "long" });
+  return date.toLocaleDateString(undefined, {
+    day: "numeric",
+    month: "long",
+    year: now.getFullYear() !== date.getFullYear() ? "numeric" : undefined,
+  });
 };
 
 const groupBySection = (notifications: Notification[]) => {
@@ -77,7 +88,14 @@ export const NotificationList = () => {
       )}
       {sections.map((section) => (
         <div key={section.label} className="mb-3">
-          <h6 className="text-body-tertiary mb-2" style={{ fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+          <h6
+            className="text-body-tertiary mb-2"
+            style={{
+              fontSize: "0.8rem",
+              textTransform: "uppercase",
+              letterSpacing: "0.05em",
+            }}
+          >
             {section.label}
           </h6>
           <div className="d-flex flex-column gap-2">
@@ -128,8 +146,10 @@ export const NotificationList = () => {
                     className="text-body-tertiary"
                     style={{ fontSize: "0.75rem" }}
                   >
-                    {new Date(n.sentAt)
-                      .toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}
+                    {new Date(n.sentAt).toLocaleTimeString(undefined, {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
                   </small>
                 </div>
               </a>

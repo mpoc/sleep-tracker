@@ -1,4 +1,3 @@
-/** biome-ignore-all lint/style/noMagicNumbers: <tests> */
 import { describe, expect, test } from "bun:test";
 import { toObjectArray } from "./sheets";
 
