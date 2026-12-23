@@ -1,4 +1,4 @@
-FROM oven/bun:1.3-alpine
+FROM oven/bun:1.5.0-alpine
 LABEL org.opencontainers.image.source=https://github.com/mpoc/sleep-tracker
 WORKDIR /usr/src/sleep-tracker
 COPY package.json bun.lock ./
